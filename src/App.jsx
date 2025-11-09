@@ -9,7 +9,7 @@ const countriesPromise = fetch(
 function App() {
   return (
     <>
-      <Suspense fallback={<h2 style={{ textAlign: 'center' }}>দেশগুলো লোড হচ্ছে...</h2>}>
+      <Suspense fallback={<h2 style={{ textAlign: 'center' }}>Countries Are Loading...</h2>}>
         <Countries countriesPromise={countriesPromise} />
       </Suspense>
     </>

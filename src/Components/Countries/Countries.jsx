@@ -4,8 +4,8 @@ const Countries = ({ countriesPromise }) => {
   const countries = use(countriesPromise);
 
   return (
-    <div style={{ padding: '20px' }}>
-      <h1 style={{ textAlign: 'center', color: '#333' }}>ভ্রমণের দেশসমূহ</h1>
+    <div style={{ padding: '20px' }} >
+      <h1 style={{ textAlign: 'center', color: '#333' }}>Rest Countries:{countries.length}</h1>
 
       {countries.map((country) => (
         <div
@@ -17,16 +17,17 @@ const Countries = ({ countriesPromise }) => {
             border: '1px solid #ddd',
             padding: '10px',
             borderRadius: '10px',
-            backgroundColor: '#f9f9f9',
+            backgroundColor: 'green',
+            
             boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
           }}
         >
-          {/* 🏳️ Flag on the left */}
+        
           <img
             src={country.flags.png}
             alt={country.name.common}
             style={{
-              width: '80px',       // ✅ Flag bigger
+              width: '80px',      
               height: 'auto',
               marginRight: '20px',
               borderRadius: '6px',
@@ -34,14 +35,26 @@ const Countries = ({ countriesPromise }) => {
           />
 
           {/* 🏠 Country info on the right */}
-          <div>
-            <h2 style={{ margin: '0', fontSize: '22px', color: '#222' }}>
+          <div style={{textAlign:'left'}}>
+            <h2 style={{ margin: '0', fontSize: '22px', color: 'white' }}>
               {country.name.common}
             </h2>
-            <p style={{ margin: '5px 0', color: '#666' }}>
-              রাজধানী: {country.capital?.[0] || 'নাই'}
+            <p style={{ margin: '5px 0', color: 'white' }}>
+              City: {country.capital?.[0] || 'নাই'}
             </p>
-            <p style={{ margin: '0', color: '#666' }}>অঞ্চল: {country.region}</p>
+            <p style={{ margin: '5px 0', color: 'white' }}>
+              Independent: {country.independent ? 'Free' : 'Not Free'}
+            </p>
+            <p style={{ margin: '5px 0', color: 'white' }}>
+              Population: {country.population}
+            </p>
+            <p style={{ margin: '5px 0', color: 'white' }}>
+              Region: {country.region}
+            </p>
+            <p style={{ margin: '5px 0', color: 'white', }}>
+              Official: {country.name.official}
+            </p>
+            <p style={{ margin: '0', color: 'white' }}>Continent: {country.region}</p>
           </div>
         </div>
       ))}
